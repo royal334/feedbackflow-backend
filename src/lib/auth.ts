@@ -8,5 +8,15 @@ export const auth = betterAuth({
   trustedOrigins: [
      'http://localhost:5000',       // Next.js dev
      process.env.FRONTEND_URL ?? '' // Production frontend
-   ]
+   ],
+   user: {
+     additionalFields: {
+       role: {
+         type: 'string',
+         required: false,
+         defaultValue: 'USER',
+         input: false // users can't set their own role
+       }
+     }
+   }
 })

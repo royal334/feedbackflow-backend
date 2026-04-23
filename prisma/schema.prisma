@@ -45,6 +45,8 @@ model Feedback{
   status Status @default(OPEN)
   title String
   description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
   votes Vote[]
   createdBy  User @relation(fields: [userId], references: [id])
 }
