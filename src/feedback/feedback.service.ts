@@ -2,11 +2,15 @@ import { prisma } from '../lib/prisma'
 import { CreateFeedbackInput, UpdateFeedbackStatus } from './feedback.types'
 
 export const feedbackService = {
-  async getAllFeedback() {
+  async getAllFeedback(userId:string) {
     return await prisma.feedback.findMany({
       include: {
         _count: {
           select: { votes: true }
+        },
+        votes:{
+          where:{userId},
+          select:{id:true}
         },
         createdBy: {
           select: {

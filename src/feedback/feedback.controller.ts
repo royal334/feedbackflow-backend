@@ -4,7 +4,8 @@ import { createFeedbackSchema, updateFeedbackStatusSchema } from "./feedback.sch
 
 export async function getAllFeedback(req:Request, res:Response, next:NextFunction){
      try{
-          const feedbacks = feedbackService.getAllFeedback()
+          const userId = req.user.id
+          const feedbacks = await feedbackService.getAllFeedback(userId)
           res.status(200).json({success:true, data:feedbacks})
      }
      catch(err){
@@ -39,7 +40,7 @@ export async function createFeedback(req:Request, res:Response, next:NextFunctio
      
 }
 
-export async function updateFeedback(req:Request, res:Response, next:NextFunction){
+export async function updateFeedbackStatus(req:Request, res:Response, next:NextFunction){
      try{
           const { id } = req.params as {id: string}
           const { status } = req.body
