@@ -8,8 +8,7 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {provider: 'postgresql'}),
   emailAndPassword: {enabled: true},
   trustedOrigins: [
-     'http://localhost:5000',       // Next.js dev
-     process.env.FRONTEND_URL ?? '' // Production frontend
+     'http://localhost:3000', process.env.FRONTEND_URL as string
    ],
    user: {
      additionalFields: {
@@ -20,5 +19,13 @@ export const auth = betterAuth({
          input: false // users can't set their own role
        }
      }
-   }
+   },
+  advanced: {
+  cookiePrefix: 'feedbackflow',
+  defaultCookieAttributes: {
+    sameSite: 'none',
+    secure: true,
+    partitioned: true
+  }
+}
 })
